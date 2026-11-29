@@ -25,134 +25,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+body{background:#fffaf4}
+.v2 h1{font-size:clamp(2rem,6vw,3.4rem)}
+#tinh-huong{padding-top:32px}
+.situation-card{background:#fff;border:1px solid #f0e2d3;border-radius:20px;padding:24px;box-shadow:0 6px 24px rgba(60,40,20,.06);transition:transform .2s}
+.situation-card:hover{transform:translateY(-4px)}
+.situation-card[data-age=mam-non]{border-top:6px solid #f2b441}
+.situation-card[data-age=tieu-hoc]{border-top:6px solid #4fa58b}
+.situation-card[data-age=day-thi]{border-top:6px solid #e5765c}
+.situation-card[data-age=thanh-thieu-nien]{border-top:6px solid #6c7fc4}
+@media(max-width:800px){.v2 .hero-note{display:none}.v2 section{padding-top:24px;padding-bottom:24px}}
+.filter-btn,.btn{border-radius:999px!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="v2">
 
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="brand"><span class="mark"></span>Đồng hành cùng con</a>
-    <nav class="main-nav">
-      <a href="index.html#tinh-huong">Tình huống</a>
-      <a href="index.html#gia-tri">Vì sao có trang này</a>
-      <a href="about.html">Về chị Sophia</a>
-      <a href="https://sophianguyen.com.vn" target="_blank" rel="noopener">Đặt lịch tư vấn</a>
-    </nav>
+    <nav class="main-nav"><a href="#tinh-huong">Tình huống</a><a href="canh-tinh-dac-biet.html">An toàn cho con</a><a href="about.html">Về chị Sophia</a><a href="https://sophianguyen.com.vn">Đặt lịch</a></nav>
     <button class="nav-toggle" aria-label="Mở menu">☰</button>
   </div>
 </header>
 
 <!-- ===== POPUP CẢNH TỈNH ===== -->
-<div id="popupWarning" style="
-  display: none;
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.7);
-  z-index: 9999;
-  justify-content: center;
-  align-items: center;
-  backdrop-filter: blur(4px);
-  animation: fadeIn 0.4s ease;
-">
-  <div style="
-    background: linear-gradient(145deg, #0f0a0a, #1a0f0a);
-    max-width: 520px;
-    width: 90%;
-    padding: 36px 32px 30px;
-    border-radius: 8px;
-    border: 1px solid rgba(192, 57, 43, 0.15);
-    text-align: center;
-    position: relative;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-  ">
-    <!-- Nút đóng -->
-    <button onclick="closePopup()" style="
-      position: absolute;
-      top: 12px; right: 16px;
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.2);
-      font-size: 24px;
-      cursor: pointer;
-      transition: color 0.2s;
-    " onmouseover="this.style.color='#f0ebe4'" onmouseout="this.style.color='rgba(255,255,255,0.2)'">✕</button>
 
-    <!-- Icon -->
-    <div style="font-size: 48px; margin-bottom: 8px;">🚨</div>
-    
-    <!-- Title -->
-    <h2 style="color: #f0ebe4; font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; margin: 0 0 6px;">
-      Cảnh tỉnh <span style="color: #c0392b;">đặc biệt</span>
-    </h2>
-    
-    <!-- Mô tả -->
-    <p style="color: #b0a090; font-size: 15px; line-height: 1.7; margin: 0 0 16px;">
-      Những câu chuyện về <strong style="color: #e2846c;">xâm hại, loạn luân, lừa đảo, thao túng tâm lý</strong> — đọc để bảo vệ bản thân và người thân.
-    </p>
-    
-    <!-- 3 badge nhỏ -->
-    <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
-      <span style="background: rgba(192,57,43,0.08); color: #c0392b; padding: 4px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid rgba(192,57,43,0.08);">⚠️ Xâm hại</span>
-      <span style="background: rgba(192,57,43,0.08); color: #c0392b; padding: 4px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid rgba(192,57,43,0.08);">🚫 Loạn luân</span>
-      <span style="background: rgba(243,156,18,0.08); color: #f39c12; padding: 4px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid rgba(243,156,18,0.08);">🎯 Lừa đảo</span>
-    </div>
-    
-    <!-- Nút chính -->
-    <a href="canh-tinh-dac-biet.html" style="
-      display: inline-block;
-      background: #c0392b;
-      color: #fff;
-      padding: 12px 32px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 16px;
-      transition: background 0.2s;
-      font-family: 'Be Vietnam Pro', sans-serif;
-    " onmouseover="this.style.background='#8b1a1a'" onmouseout="this.style.background='#c0392b'">
-      📖 Vào thư viện cảnh tỉnh
-    </a>
-    
-    <!-- Nút bỏ qua -->
-    <button onclick="closePopup()" style="
-      display: block;
-      margin: 10px auto 0;
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.15);
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: underline;
-      transition: color 0.2s;
-    " onmouseover="this.style.color='rgba(255,255,255,0.3)'" onmouseout="this.style.color='rgba(255,255,255,0.15)'">
-      Bỏ qua
-    </button>
-  </div>
-</div>
-
-<style>
-  @keyframes fadeIn {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-</style>
-
-<script>
-  // Hiển thị popup sau 1 giây khi trang load
-  document.addEventListener('DOMContentLoaded', function() {
-    // Kiểm tra xem đã từng đóng popup chưa (lưu vào localStorage)
-    if (!localStorage.getItem('popupClosed')) {
-      setTimeout(function() {
-        document.getElementById('popupWarning').style.display = 'flex';
-      }, 1000);
-    }
-  });
-
-  function closePopup() {
-    document.getElementById('popupWarning').style.display = 'none';
-    // Lưu trạng thái đã đóng để không hiện lại trong phiên này
-    localStorage.setItem('popupClosed', 'true');
-  }
-</script>
 <!-- ===== KẾT THÚC POPUP ===== -->
 
 <section class="hero">
@@ -164,14 +63,15 @@
     <div>
       <!-- ===== BANNER CẢNH BÁO ĐÃ XÓA ===== -->
       
-      <span class="eyebrow">Nhật ký từ những buổi tư vấn thật</span>
-      <h1>Ba mẹ không cần <em>hoàn hảo</em>,<br>chỉ cần không đơn độc.</h1>
-      <p class="lede">Mỗi tuần, một tình huống thật mà ba mẹ mang đến cho tôi — được kể lại và gỡ rối dưới góc nhìn tâm lý, để lần sau con làm chị/anh sốc, mình đã có sẵn một hướng đi.</p>
+      <span class="eyebrow">Góc nhìn tâm lý cho ba mẹ</span>
+      <h1>Con đang làm ba mẹ <em>lo điều gì?</em></h1>
+      <p class="lede">Chọn tuổi của con, đọc một tình huống gần với nhà mình và thử một việc nhỏ ngay hôm nay.</p>
       <div class="hero-actions">
-        <a href="#tinh-huong" class="btn btn-primary">Đọc tình huống mới nhất</a>
-        <a href="about.html" class="btn btn-ghost">Vì sao Tôi viết trang này?</a>
+        <a href="#tinh-huong" class="btn btn-primary">Tìm theo tuổi của con</a>
+        <a href="about.html" class="btn btn-ghost">Về trang này</a>
       </div>
     </div>
+    <svg class="mascots" viewBox="0 0 380 200" role="img" aria-label="Hình hoạt hình mẹ và hai con"><g transform="translate(0,0)"><ellipse cx="60" cy="190" rx="42" ry="7" fill="#2d2150" opacity=".12"/><path d="M22 188q0-66 38-66t38 66z" fill="#7c5cff"/><circle cx="60" cy="82" r="46" fill="#ffd9bd"/><path d="M14 82C10 20 110 20 106 82C90 54 70 66 60 48C50 66 30 56 14 82z" fill="#4a2f3f"/><circle cx="44" cy="88" r="5" fill="#2d2150"/><circle cx="76" cy="88" r="5" fill="#2d2150"/><circle cx="34" cy="101" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="86" cy="101" r="7" fill="#ff8fa3" opacity=".6"/><path d="M48 104q12 13 24 0" fill="none" stroke="#2d2150" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(130,0)"><ellipse cx="60" cy="190" rx="42" ry="7" fill="#2d2150" opacity=".12"/><path d="M22 188q0-66 38-66t38 66z" fill="#ff7a68"/><circle cx="60" cy="82" r="46" fill="#ffd9bd"/><path d="M12 118C-4 14 124 14 108 118L94 112V76C70 74 54 62 46 50C40 66 30 72 26 76v36z" fill="#4a2f3f"/><circle cx="44" cy="88" r="5" fill="#2d2150"/><circle cx="76" cy="88" r="5" fill="#2d2150"/><circle cx="34" cy="101" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="86" cy="101" r="7" fill="#ff8fa3" opacity=".6"/><path d="M48 104q12 13 24 0" fill="none" stroke="#2d2150" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(260,0)"><ellipse cx="60" cy="190" rx="42" ry="7" fill="#2d2150" opacity=".12"/><path d="M22 188q0-66 38-66t38 66z" fill="#17b8a6"/><circle cx="60" cy="82" r="46" fill="#ffd9bd"/><path d="M14 82C10 20 110 20 106 82C90 54 70 66 60 48C50 66 30 56 14 82z" fill="#4a2f3f"/><circle cx="44" cy="88" r="5" fill="#2d2150"/><circle cx="76" cy="88" r="5" fill="#2d2150"/><circle cx="34" cy="101" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="86" cy="101" r="7" fill="#ff8fa3" opacity=".6"/><path d="M48 104q12 13 24 0" fill="none" stroke="#2d2150" stroke-width="4" stroke-linecap="round"/><path d="M60 36c-14-22-34-2 0 8 34-10 14-30 0-8z" fill="#ffc93c"/></g></svg>
     <div class="hero-note" style="transform: none;">
       <div class="label">Trích nhật ký tư vấn</div>
       <p>"Con không hư, con chỉ đang chưa có đủ từ để nói ra điều con sợ. Việc của mình là dịch lại, chứ không phải sửa lại."</p>
@@ -209,6 +109,36 @@
     <div class="card-grid trail">
 
       <!-- ===== MẦM NON ===== -->
+      <article class="situation-card" data-age="tieu-hoc">
+        <div class="tags">
+          <span class="tag age">Tiểu học</span>
+          <span class="tag">An toàn · Giới tính</span>
+        </div>
+        <h3>Con lớp 5 xem phim người lớn: mẹ mắng rồi, giờ làm gì?</h3>
+        <p class="excerpt">Tò mò về giới tính ở tuổi này là bình thường. Điều con cần là một người lớn bình tĩnh để hỏi.</p>
+        <a href="bai-viet/con-lop-5-xem-phim-nguoi-lon.html" class="read-more">Đọc tình huống <span class="arrow">→</span></a>
+      </article>
+
+      <article class="situation-card" data-age="day-thi">
+        <div class="tags">
+          <span class="tag age">Dậy thì</span>
+          <span class="tag">Kết nối · Ranh giới</span>
+        </div>
+        <h3>Con lớp 8 đóng cửa: mẹ có đang mất con?</h3>
+        <p class="excerpt">Con không muốn nói chuyện, không muốn mẹ vào phòng. Đóng cửa thường không có nghĩa là hết thương.</p>
+        <a href="bai-viet/con-lop-8-dong-cua-voi-me.html" class="read-more">Đọc tình huống <span class="arrow">→</span></a>
+      </article>
+
+      <article class="situation-card" data-age="thanh-thieu-nien">
+        <div class="tags">
+          <span class="tag age">Thanh thiếu niên</span>
+          <span class="tag">Giao tiếp · Cảm xúc</span>
+        </div>
+        <h3>Con học trường chuyên nhưng hỗn với mẹ: giỏi có phải là ổn?</h3>
+        <p class="excerpt">Hiểu lý do không có nghĩa là chấp nhận lời xúc phạm.</p>
+        <a href="bai-viet/con-lop-10-hon-voi-me.html" class="read-more">Đọc tình huống <span class="arrow">→</span></a>
+      </article>
+
       <article class="situation-card" data-age="mam-non">
         <div class="tags">
           <span class="tag age">Mầm non</span>
@@ -303,8 +233,8 @@
     <div class="value-grid">
       <div class="value">
         <span class="num">Thật</span>
-        <h3>Từ phòng tư vấn, không phải lý thuyết suông</h3>
-        <p>Mỗi tình huống xuất phát từ những buổi trò chuyện thật (đã đổi tên và chi tiết nhận diện), không phải ví dụ dựng sẵn.</p>
+        <h3>Từ câu hỏi của phụ huynh</h3>
+        <p>Tình huống đến từ câu hỏi của ba mẹ và công việc tư vấn, đã lược chi tiết nhận diện.</p>
       </div>
       <div class="value">
         <span class="num">Rõ</span>
@@ -324,7 +254,7 @@
   <div class="wrap">
     <div>
       <h2>Tình huống của nhà mình chưa có ở đây?</h2>
-      <p>Nếu chị/anh đang loay hoay với một chuyện cụ thể của con, có thể đặt một buổi trò chuyện riêng với Sophia.</p>
+      <p>Nếu ba mẹ đang loay hoay với một chuyện cụ thể của con, có thể đặt một buổi trò chuyện riêng với Sophia.</p>
     </div>
     <a href="https://sophianguyen.com.vn" target="_blank" rel="noopener" class="btn btn-primary">Đặt lịch trò chuyện</a>
   </div>

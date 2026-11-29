@@ -789,3 +789,28 @@ section { padding: 64px 0; }
     text-align: right;
   }
 }
+
+/* ===== Giao diện 2026 ===== */
+body{background:#fff8f0!important;color:#2d2150;font-family:'Lexend',sans-serif!important}
+h1,h2,h3,.brand{font-family:'Grandstander',cursive!important;color:#2d2150}
+h1 em{color:#ff5d73!important}
+.site-header{background:#2d2150!important;border:0!important;border-radius:0 0 24px 24px}
+.site-header .brand{color:#fff!important}
+.site-header .brand .mark{background:#ffc93c!important}
+.main-nav a{color:#fff!important;padding:8px 14px;border-radius:999px}
+.main-nav a:hover{background:#7c5cff}
+.main-nav.open{background:#2d2150!important}
+.nav-toggle{color:#fff!important;border-color:#ffffff66!important}
+.btn,.filter-btn{border-radius:999px!important}
+.btn-primary{background:#ff5d73!important;border-color:#ff5d73!important;color:#fff!important}
+.filter-btn.active{background:#7c5cff!important;border-color:#7c5cff!important;color:#fff!important}
+.situation-card{background:#fff!important;border:0!important;border-radius:24px!important;padding:24px;box-shadow:0 8px 28px #2d215018;border-top:8px solid #7c5cff!important;transition:transform .2s}
+.situation-card:hover{transform:translateY(-5px)}
+.situation-card[data-age=mam-non]{border-top-color:#ffc93c!important}
+.situation-card[data-age=tieu-hoc]{border-top-color:#17b8a6!important}
+.situation-card[data-age=day-thi]{border-top-color:#ff5d73!important}
+.article-hero{background:#efe9ff}
+.practice-header{background:#7c5cff!important}
+.site-footer{background:#2d2150!important;color:#fff}
+.site-footer a,.site-footer div{color:#fff!important}
+.mascots{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}

@@ -232,17 +232,36 @@ body{background:#fffaf4}
 <section id="video" style="padding:48px 20px;text-align:center">
   <h2>Clip ngắn cho ba mẹ</h2>
   <p>Mỗi clip một chuyện khó trong nhà, xem chừng 2 phút.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin:24px 0">
-    <!-- Thêm clip mới: chép nguyên khối figure, đổi mã video và tiêu đề -->
-    <figure style="margin:0;width:100%;max-width:300px">
-      <iframe src="https://www.youtube-nocookie.com/embed/pCgPeyoOKSE" title="Nuôi con lớp 9 là một màn game khó" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:9/16;border:0;border-radius:20px"></iframe>
-      <figcaption style="margin-top:10px">Nuôi con lớp 9: màn game sao mà khó thế</figcaption>
-    </figure>
-    <figure style="margin:0;width:100%;max-width:300px">
-      <iframe src="https://www.youtube-nocookie.com/embed/KisaO077BKQ" title="Phát hiện con yêu sớm: cấm tiệt hay mặc kệ?" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:9/16;border:0;border-radius:20px"></iframe>
-      <figcaption style="margin-top:10px">Phát hiện con yêu sớm: cấm tiệt hay mặc kệ?</figcaption>
-    </figure>
+
+  <!-- CÁCH THÊM: clip thuộc series nào thì chép khối figure vào đúng nhóm đó.
+       Series mới: chép cả khối <div class="video-group"> bên dưới, đổi tên và mô tả.
+       Nhóm mới nhất đặt lên đầu. -->
+
+  <div class="video-group" id="series-1">
+    <h3>Series mới · Mùa 1</h3>
+    <p style="margin:0;opacity:.8">Mười tập, mỗi tuần một tập.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin:16px 0 36px">
+      <figure style="margin:0;width:100%;max-width:300px">
+        <iframe src="https://www.youtube-nocookie.com/embed/eBiX7GyOPYE" title="Vì sao con dễ tự ti?" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:9/16;border:0;border-radius:20px"></iframe>
+        <figcaption style="margin-top:10px">Tập 1: Vì sao con dễ tự ti?</figcaption>
+      </figure>
+    </div>
   </div>
+
+  <div class="video-group" id="clip-le">
+    <h3>Clip lẻ</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin:16px 0 36px">
+      <figure style="margin:0;width:100%;max-width:300px">
+        <iframe src="https://www.youtube-nocookie.com/embed/pCgPeyoOKSE" title="Nuôi con lớp 9 là một màn game khó" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:9/16;border:0;border-radius:20px"></iframe>
+        <figcaption style="margin-top:10px">Nuôi con lớp 9: màn game sao mà khó thế</figcaption>
+      </figure>
+      <figure style="margin:0;width:100%;max-width:300px">
+        <iframe src="https://www.youtube-nocookie.com/embed/KisaO077BKQ" title="Phát hiện con yêu sớm: cấm tiệt hay mặc kệ?" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:9/16;border:0;border-radius:20px"></iframe>
+        <figcaption style="margin-top:10px">Phát hiện con yêu sớm: cấm tiệt hay mặc kệ?</figcaption>
+      </figure>
+    </div>
+  </div>
+
   <a class="btn btn-primary" href="https://www.youtube.com/@donghanhvasechia" target="_blank" rel="noopener">Xem kênh YouTube</a>
 </section>
 
